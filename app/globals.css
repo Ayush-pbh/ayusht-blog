@@ -66,6 +66,14 @@
   --color-chart-emph: #9c3517;
   --color-chart-context: #827f77;
 
+  /*
+   * Forge's own motif, for its project page only: work glows ember while it
+   * is unproven and cools to green once verified. Brand values from the Forge
+   * brief; the green has a light and a dark variant, ember reads on both.
+   */
+  --color-forge-ember: #e8892a;
+  --color-forge-verified: #205c4d;
+
   --color-blue-50: #f5f7fa;
   --color-blue-100: #ebf1f7;
   --color-blue-200: #d6e4f5;
@@ -117,6 +125,8 @@
 
     --color-chart-emph: #d27650;
     --color-chart-context: #6a665f;
+
+    --color-forge-verified: #3fae8c;
   }
 
   /*
@@ -147,6 +157,8 @@
 
   --color-chart-emph: #d27650;
   --color-chart-context: #6a665f;
+
+  --color-forge-verified: #3fae8c;
 }
 
 :root[data-theme="dark"] [data-rehype-pretty-code-figure] span,

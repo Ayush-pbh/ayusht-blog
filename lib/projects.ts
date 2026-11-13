@@ -3,6 +3,15 @@ import type { Project } from "@/types";
 export function getAllProjects(): Project[] {
   return [
     {
+      slug: "forge",
+      title: "Forge",
+      description:
+        "One sentence in. Shipped software out. Forge turns an objective into accountable work contracts, runs AI agents on them in sandboxes, and keeps humans in charge of every call that matters.",
+      date: "2026",
+      status: "invite only",
+      coverImage: "/images/forge/og.jpg",
+    },
+    {
       slug: "dhun",
       title: "Dhun",
       description:

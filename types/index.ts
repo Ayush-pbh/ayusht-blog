@@ -57,6 +57,8 @@ export type Project = {
   /** The live site, if there is one. */
   href?: string;
   coverImage?: string;
+  /** A short state shown as a badge on the projects index, e.g. "invite only". */
+  status?: string;
   /**
    * Not built yet — gathering a waitlist. The projects index and the sitemap
    * point at `/waitlist/<slug>` instead of a project page, and no

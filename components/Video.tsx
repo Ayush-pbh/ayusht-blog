@@ -1,8 +1,10 @@
 import { cn } from "@/lib/utils";
 
 interface VideoProps extends React.VideoHTMLAttributes<HTMLVideoElement> {
-  /** Path under /public. WebM (VP9) — see `public/images/` for the sources. */
+  /** Path under /public. */
   src: string;
+  /** MIME type of `src`. Most clips on the site are WebM (VP9). */
+  type?: string;
   caption?: string;
   /** Aspect ratio as `width / height`, so the box reserves space before load. */
   ratio?: number;
@@ -15,6 +17,7 @@ interface VideoProps extends React.VideoHTMLAttributes<HTMLVideoElement> {
  */
 export default function Video({
   src,
+  type = "video/webm",
   caption,
   className,
   ratio = 16 / 9,
@@ -36,7 +39,7 @@ export default function Video({
           preload="metadata"
           {...props}
         >
-          <source src={src} type="video/webm" />
+          <source src={src} type={type} />
         </video>
       </div>
       {caption && (

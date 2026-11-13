@@ -29,7 +29,11 @@ export default function Projects() {
           title: project.title,
           description: project.description,
           date: project.date,
-          badges: project.waitlist ? ["waitlist"] : [],
+          badges: project.waitlist
+            ? ["waitlist"]
+            : project.status
+              ? [project.status]
+              : [],
         }))}
       />
     </div>
