@@ -50,6 +50,20 @@ export default function Home() {
           className="ink-settle w-full border border-neutral-200"
           priority
         />
+        <figcaption className="mt-4 border-t border-neutral-200 pt-4">
+          <span className="text-label block font-mono text-neutral-500 uppercase">
+            Tools &amp; experiments
+          </span>
+          <InlineLink
+            href="https://pillowthought.xyz"
+            className="mt-2 inline-block font-serif text-lg text-neutral-900"
+          >
+            Pillowthought <span aria-hidden="true">↗</span>
+          </InlineLink>
+          <p className="mt-1 text-xs leading-relaxed text-neutral-500">
+            Small tools for everyday work. Mostly in your browser.
+          </p>
+        </figcaption>
       </figure>
 
       <div className="rise">

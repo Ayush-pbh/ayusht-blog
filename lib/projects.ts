@@ -3,6 +3,14 @@ import type { Project } from "@/types";
 export function getAllProjects(): Project[] {
   return [
     {
+      slug: "pillowthought",
+      title: "Pillowthought",
+      description:
+        "Finish the small jobs without the ceremony. Privacy-first tools for files, images, PDFs, and everyday work, with most processing kept on your device.",
+      date: "2026",
+      href: "https://pillowthought.xyz",
+    },
+    {
       slug: "forge",
       title: "Forge",
       description:
