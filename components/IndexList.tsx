@@ -8,6 +8,8 @@ export type IndexEntry = {
   href: string;
   title: string;
   description?: string;
+  /** A short mono line under the description, e.g. a project's stack. */
+  meta?: string;
   date: string;
   badges?: string[];
 };
@@ -44,20 +46,25 @@ export default function IndexList({
                 {entry.badges?.map((badge) => (
                   <span
                     key={badge}
-                    className="text-label ml-2 align-middle font-mono text-neutral-400 uppercase"
+                    className="text-label ml-2 align-middle font-mono text-neutral-500 uppercase"
                   >
                     {badge}
                   </span>
                 ))}
               </h2>
             </ViewTransition>
-            <time className="text-label group-hover:text-accent shrink-0 font-mono text-neutral-400 uppercase tabular-nums transition-colors duration-300">
+            <time className="text-label group-hover:text-accent shrink-0 font-mono text-neutral-500 uppercase tabular-nums transition-colors duration-300">
               {entry.date}
             </time>
           </div>
           {entry.description && (
             <p className="mt-2 max-w-[54ch] text-[0.875rem] leading-relaxed text-neutral-500">
               {entry.description}
+            </p>
+          )}
+          {entry.meta && (
+            <p className="text-label mt-2 font-mono text-neutral-500 uppercase">
+              {entry.meta}
             </p>
           )}
         </Link>

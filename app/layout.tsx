@@ -31,14 +31,21 @@ export const viewport: Viewport = {
   ],
 };
 
+// The home page title and the default share-card title — the role keywords a
+// search or a link preview should lead with.
+const headline =
+  "Ayush Tripathi — Applied AI & LLM Platform Engineer, Bengaluru";
+
 export const metadata: Metadata = {
   metadataBase: new URL(feedConfig.siteUrl),
   title: {
-    default: feedConfig.siteTitle,
+    default: headline,
     template: `%s · ${feedConfig.siteTitle}`,
   },
   description: feedConfig.siteDescription,
   openGraph: {
+    title: headline,
+    description: feedConfig.siteDescription,
     type: "website",
     locale: "en_US",
     url: feedConfig.siteUrl,
@@ -54,7 +61,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: feedConfig.siteTitle,
+    title: headline,
     description: feedConfig.siteDescription,
     site: feedConfig.xHandle,
     creator: feedConfig.xHandle,

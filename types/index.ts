@@ -66,6 +66,10 @@ export type Project = {
    * in `lib/waitlist.ts`.
    */
   waitlist?: boolean;
+  /** Short stack line shown under the description on the projects index. */
+  stack?: string;
+  /** Flagship work, listed above experiments on the projects index. */
+  featured?: boolean;
 };
 
 /** A line in the terminal block. `tone` drives colour, not content. */

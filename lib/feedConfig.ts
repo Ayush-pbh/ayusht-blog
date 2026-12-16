@@ -3,7 +3,7 @@ export const feedConfig = {
   // Site information
   siteTitle: "Ayush Tripathi",
   siteDescription:
-    "Agent systems in production — architecture, infra, latency, cost. Writing about what actually works.",
+    "Applied AI & LLM platform engineer in Bengaluru, building agent systems for production — architecture, infra, latency, cost — and writing about what actually works.",
   siteUrl: "https://ayusht.me",
 
   // One source for the X profile: og/twitter metadata, the about page and the
