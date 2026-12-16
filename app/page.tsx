@@ -18,9 +18,56 @@ const elsewhere = [
 ];
 
 const proofPoints = [
-  "Leading applied AI at a startup",
-  "Previously platform engineer at Medial",
+  "AI Researcher & Applied AI Lead at a stealth startup",
+  "Platform SDE 1 at Medial",
   "Founded RaayRocket & Grey Project Studio",
+];
+
+type Role = {
+  role: string;
+  org: string;
+  /** Where and when, as one mono line. Only what is confirmed. */
+  meta?: string;
+  description?: string;
+};
+
+// The first `leadRoleCount` entries are set large; the rest are compact rows.
+const leadRoleCount = 2;
+
+const experience: Role[] = [
+  {
+    role: "AI Researcher & Applied AI Lead",
+    org: "Stealth startup",
+    meta: "Bengaluru · Current",
+  },
+  {
+    role: "Platform SDE 1",
+    org: "Medial",
+    meta: "Bengaluru",
+    description: "Previously SDE Intern at Medial.",
+  },
+  {
+    role: "Software Engineer",
+    org: "PostPub",
+    meta: "Part-time",
+  },
+  {
+    role: "Software Engineer",
+    org: "Indian Institute of Science (IISc)",
+    meta: "Bengaluru",
+  },
+  {
+    role: "Founder & Tech Lead",
+    org: "Grey Project Studio",
+    meta: "Dehradun · 2022–2024",
+  },
+  {
+    role: "Educator",
+    org: "Chhanv Foundation",
+    meta: "Lucknow · May–Jul 2022",
+    description:
+      "Designed and delivered a computer-skills curriculum for 40 acid-attack survivors (ages 12–60), enabling digital literacy and financial independence. Built accessibility-first materials for students with impaired vision and light sensitivity, and gave 1:1 hands-on training; students gained competency in MS Word, Excel, and introductory Power BI.",
+  },
 ];
 
 const skills = [
@@ -102,8 +149,8 @@ export default function Home() {
           </p>
 
           <p>
-            Previously a <strong>platform engineer at Medial</strong>. Before
-            that I founded <strong>RaayRocket</strong> and{" "}
+            On the platform side: <strong>Platform SDE 1 at Medial</strong>.
+            Before that I founded <strong>RaayRocket</strong> and{" "}
             <strong>Grey Project Studio</strong>, where I learned product,
             marketing, and growth — <em>mostly by getting them wrong first</em>.
           </p>
@@ -172,6 +219,62 @@ export default function Home() {
         style={{ "--rise-index": 3 } as React.CSSProperties}
       >
         <h2 className="text-label mb-4 font-mono text-neutral-500 uppercase">
+          Experience
+        </h2>
+        <ol className="space-y-6 border-t border-neutral-200 pt-6">
+          {experience.slice(0, leadRoleCount).map((item) => (
+            <li key={`${item.role}-${item.org}`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="font-serif text-lg leading-snug text-neutral-900">
+                  {item.role}
+                  <span className="text-neutral-500"> · {item.org}</span>
+                </h3>
+                {item.meta && (
+                  <span className="text-label shrink-0 font-mono text-neutral-500 uppercase">
+                    {item.meta}
+                  </span>
+                )}
+              </div>
+              {item.description && (
+                <p className="mt-2 max-w-[54ch] text-[0.875rem] leading-relaxed text-neutral-500">
+                  {item.description}
+                </p>
+              )}
+            </li>
+          ))}
+        </ol>
+        <ol className="mt-6 border-t border-neutral-200">
+          {experience.slice(leadRoleCount).map((item) => (
+            <li
+              key={`${item.role}-${item.org}`}
+              className="border-b border-neutral-200 py-4"
+            >
+              <div className="grid gap-1 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6">
+                <p>
+                  <span className="text-neutral-900">{item.role}</span>
+                  <span className="text-neutral-500"> · {item.org}</span>
+                </p>
+                {item.meta && (
+                  <span className="text-label font-mono text-neutral-500 uppercase">
+                    {item.meta}
+                  </span>
+                )}
+              </div>
+              {item.description && (
+                <p className="mt-2 max-w-[54ch] text-[0.875rem] leading-relaxed text-neutral-500">
+                  {item.description}
+                </p>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section
+        className="rise mt-14"
+        style={{ "--rise-index": 4 } as React.CSSProperties}
+      >
+        <h2 className="text-label mb-4 font-mono text-neutral-500 uppercase">
           Skills
         </h2>
         <dl className="space-y-4 border-t border-neutral-200 pt-6">
@@ -192,7 +295,7 @@ export default function Home() {
       {pinned.length > 0 && (
         <section
           className="rise mt-14"
-          style={{ "--rise-index": 4 } as React.CSSProperties}
+          style={{ "--rise-index": 5 } as React.CSSProperties}
         >
           <h2 className="text-label mb-4 font-mono text-neutral-500 uppercase">
             Selected technical writing
@@ -203,7 +306,7 @@ export default function Home() {
 
       <section
         className={pinned.length > 0 ? "rise mt-14" : "rise mt-20"}
-        style={{ "--rise-index": 5 } as React.CSSProperties}
+        style={{ "--rise-index": 6 } as React.CSSProperties}
       >
         <h2 className="text-label mb-4 font-mono text-neutral-500 uppercase">
           Recent writing
