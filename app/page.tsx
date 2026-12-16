@@ -3,13 +3,45 @@ import InlineLink from "@/components/InlineLink";
 import IndexList from "@/components/IndexList";
 import { feedConfig } from "@/lib/feedConfig";
 import { getAllPosts } from "@/lib/posts";
+import { getAllProjects, projectEntry } from "@/lib/projects";
 import portrait from "@/public/images/ayush.webp";
 
-const elsewhere = [
-  { label: "Twitter", href: feedConfig.xUrl },
+const contact = [
+  { label: "Email", href: `mailto:${feedConfig.authorEmail}` },
   { label: "GitHub", href: "https://github.com/Ayush-pbh" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/ayushpbh/" },
-  { label: "RSS", href: "/api/rss" },
+];
+
+const elsewhere = [
+  { label: "X", href: feedConfig.xUrl },
+  { label: "RSS", href: feedConfig.feedPaths.rss },
+];
+
+const proofPoints = [
+  "Leading applied AI at a startup",
+  "Previously platform engineer at Medial",
+  "Founded RaayRocket & Grey Project Studio",
+];
+
+const skills = [
+  {
+    group: "Languages",
+    items: "Python · TypeScript · Rust",
+  },
+  {
+    group: "ML & LLM",
+    items:
+      "AI agents · LLM infrastructure · agent evals · QLoRA fine-tuning of LLMs & TTS",
+  },
+  {
+    group: "Platform & Infra",
+    items:
+      "Backend & platform engineering · Next.js · Fastify · PostgreSQL · Docker · BullMQ",
+  },
+  {
+    group: "Product",
+    items: "Product · marketing · growth — learned by founding two studios",
+  },
 ];
 
 export default function Home() {
@@ -18,6 +50,7 @@ export default function Home() {
   // pinned ones aren't shown twice.
   const pinned = posts.filter((post) => post.pinned);
   const recent = posts.filter((post) => !post.pinned).slice(0, 3);
+  const featured = getAllProjects().filter((project) => project.featured);
 
   const toEntry = (post: (typeof posts)[number]) => ({
     key: post.slug,
@@ -50,30 +83,19 @@ export default function Home() {
           className="ink-settle w-full border border-neutral-200"
           priority
         />
-        <figcaption className="mt-4 border-t border-neutral-200 pt-4">
-          <span className="text-label block font-mono text-neutral-500 uppercase">
-            Tools &amp; experiments
-          </span>
-          <InlineLink
-            href="https://pillowthought.xyz"
-            className="mt-2 inline-block font-serif text-lg text-neutral-900"
-          >
-            Pillowthought <span aria-hidden="true">↗</span>
-          </InlineLink>
-          <p className="mt-1 text-xs leading-relaxed text-neutral-500">
-            Small tools for everyday work. Mostly in your browser.
-          </p>
-        </figcaption>
       </figure>
 
       <div className="rise">
+        <p className="text-label mb-4 font-mono text-neutral-500 uppercase">
+          Applied AI &amp; LLM Platform Engineer · Bengaluru
+        </p>
         <h1 className="text-title md:text-display font-serif text-neutral-900">
           Ayush Tripathi
         </h1>
 
         <div className="mt-8 space-y-5">
           <p className="text-lede text-neutral-900">
-            I'm a <strong>self-taught engineer</strong> working on AI systems —
+            I’m a <strong>self-taught engineer</strong> working on AI systems —
             agents, LLM infrastructure, and the <em>unglamorous plumbing</em>{" "}
             that makes them fast and cheap enough to actually ship. Currently
             leading <strong>applied AI</strong> at a startup.
@@ -88,16 +110,37 @@ export default function Home() {
 
           <p>
             I read, make art, and travel. I write here about startups, systems,
-            and <em>whatever I'm currently obsessed with</em>.
+            and <em>whatever I’m currently obsessed with</em>.
           </p>
         </div>
 
-        <ul className="text-label mt-8 flex flex-wrap gap-x-6 gap-y-3 font-mono uppercase">
+        <ul className="mt-8 space-y-2 border-t border-neutral-200 pt-6">
+          {proofPoints.map((point) => (
+            <li key={point} className="flex items-baseline gap-3">
+              <span aria-hidden="true" className="text-accent">
+                —
+              </span>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+
+        <ul className="text-label mt-8 flex flex-wrap gap-3 font-mono uppercase">
+          {contact.map((link) => (
+            <li key={link.label}>
+              <InlineLink
+                href={link.href}
+                className="hover:border-accent hover:text-accent inline-block border border-neutral-300 px-4 py-2 text-neutral-700 no-underline transition-colors"
+              >
+                {link.label}
+              </InlineLink>
+            </li>
+          ))}
           {elsewhere.map((link) => (
             <li key={link.label}>
               <InlineLink
                 href={link.href}
-                className="hover:text-accent text-neutral-400 no-underline"
+                className="hover:text-accent inline-block px-2 py-2 text-neutral-500 no-underline"
               >
                 {link.label}
               </InlineLink>
@@ -106,13 +149,53 @@ export default function Home() {
         </ul>
       </div>
 
+      <section
+        className="rise mt-20"
+        style={{ "--rise-index": 2 } as React.CSSProperties}
+      >
+        <h2 className="text-label mb-4 font-mono text-neutral-500 uppercase">
+          Featured work
+        </h2>
+        <IndexList entries={featured.map(projectEntry)} />
+        <p className="mt-4 text-sm text-neutral-500">
+          Smaller tools live under{" "}
+          <InlineLink href="https://pillowthought.xyz">
+            Pillowthought
+          </InlineLink>{" "}
+          — privacy-first tools for files, images, PDFs, and everyday work,
+          mostly in your browser.
+        </p>
+      </section>
+
+      <section
+        className="rise mt-14"
+        style={{ "--rise-index": 3 } as React.CSSProperties}
+      >
+        <h2 className="text-label mb-4 font-mono text-neutral-500 uppercase">
+          Skills
+        </h2>
+        <dl className="space-y-4 border-t border-neutral-200 pt-6">
+          {skills.map((skill) => (
+            <div
+              key={skill.group}
+              className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:items-baseline sm:gap-6"
+            >
+              <dt className="text-label font-mono text-neutral-500 uppercase">
+                {skill.group}
+              </dt>
+              <dd>{skill.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {pinned.length > 0 && (
         <section
-          className="rise mt-20"
-          style={{ "--rise-index": 2 } as React.CSSProperties}
+          className="rise mt-14"
+          style={{ "--rise-index": 4 } as React.CSSProperties}
         >
-          <h2 className="text-label mb-4 font-mono text-neutral-400 uppercase">
-            On agent systems
+          <h2 className="text-label mb-4 font-mono text-neutral-500 uppercase">
+            Selected technical writing
           </h2>
           <IndexList entries={pinned.map(toEntry)} />
         </section>
@@ -120,9 +203,9 @@ export default function Home() {
 
       <section
         className={pinned.length > 0 ? "rise mt-14" : "rise mt-20"}
-        style={{ "--rise-index": 3 } as React.CSSProperties}
+        style={{ "--rise-index": 5 } as React.CSSProperties}
       >
-        <h2 className="text-label mb-4 font-mono text-neutral-400 uppercase">
+        <h2 className="text-label mb-4 font-mono text-neutral-500 uppercase">
           Recent writing
         </h2>
         <IndexList entries={recent.map(toEntry)} />

@@ -7,7 +7,7 @@ import { feedConfig } from "@/lib/feedConfig";
  */
 export default function SiteFooter() {
   return (
-    <footer className="text-label mt-24 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-neutral-200 pt-5 font-mono text-neutral-400 uppercase">
+    <footer className="text-label mt-24 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-neutral-200 pt-5 font-mono text-neutral-500 uppercase">
       <span>{feedConfig.copyright}</span>
       <span className="flex gap-4">
         <InlineLink className="no-underline" href={feedConfig.feedPaths.rss}>

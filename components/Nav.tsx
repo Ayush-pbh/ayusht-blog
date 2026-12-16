@@ -65,13 +65,13 @@ export default function Nav() {
           </Link>
         </div>
 
-        <menu className="xs:mt-6 xs:flex-col xs:justify-start xs:gap-1.5 xs:text-right mt-5 flex flex-wrap gap-x-5 gap-y-1 text-base leading-5">
+        <menu className="xs:mt-6 xs:flex-col xs:justify-start xs:gap-1.5 xs:overflow-visible xs:text-right mt-5 flex flex-nowrap gap-x-5 overflow-x-auto pb-1 text-base leading-5 whitespace-nowrap">
           {links.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 data-active={isActive(pathname, link.href)}
-                className="xs:justify-end group data-[active=true]:text-accent relative flex items-center text-neutral-400 transition-colors hover:text-neutral-900"
+                className="xs:justify-end group data-[active=true]:text-accent relative flex items-center text-neutral-500 transition-colors hover:text-neutral-900"
               >
                 <em>{link.text}</em>
                 {/* A rule that grows out of the link and stops at the spine,
